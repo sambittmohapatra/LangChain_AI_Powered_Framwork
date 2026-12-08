@@ -1,0 +1,16 @@
+{
+  "issueKey": "KAN-1",
+  "summary": "User Registration / Signup Functionality",
+  "issueType": "Story",
+  "status": "To Do",
+  "userStory": "As a new user, I want to register on the application using my name and email address so that I can create an account.",
+  "acceptanceCriteria": [
+    "User can enter their name and email address.",
+    "User can register using a valid email address.",
+    "The application should prevent registration with an already registered email address.",
+    "Required fields should be validated.",
+    "Successful registration should navigate to the account information page."
+  ],
+  "criteriaSource": "Proposed for our exercise",
+  "labels": []
+}

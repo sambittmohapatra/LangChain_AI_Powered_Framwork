@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "@langchain/google-genai": "^2.3.8",
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "langchain": "^1.6.10",
+    "playwright": "^1.65.2",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "test:e2e": "playwright test",
+    "start": "tsx JIRA/Jira_connector/Jira_connector.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
+  }
+}
