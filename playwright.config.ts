@@ -1,4 +1,11 @@
+import "dotenv/config";
 import { defineConfig, devices } from "@playwright/test";
+
+const baseURL = process.env.BASEURL;
+
+if (!baseURL) {
+  throw new Error("BASEURL must be set in the .env file.");
+}
 
 export default defineConfig({
   testDir: "./tests",
@@ -7,7 +14,7 @@ export default defineConfig({
   reporter: "list",
   use: {
     ...devices["Desktop Chrome"],
-    baseURL: "https://www.saucedemo.com",
+    baseURL,
     trace: "retain-on-failure",
   },
 });

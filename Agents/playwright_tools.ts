@@ -13,7 +13,7 @@ async function getBrowser(): Promise<Browser> {
   }
 
   if (!browserPromise) {
-    browserPromise = chromium.launch({ headless: false  });
+    browserPromise = chromium.launch({ headless: false });
   }
 
   browser = await browserPromise;
@@ -100,6 +100,45 @@ export const playwrightTools = [
       }),
     }
   ),
+
+
+  tool(
+    async () => {
+      const currentPage = await getPage();
+
+      const elements = await currentPage.locator(
+        "input, button, textarea, select, a"
+      ).evaluateAll((elements) => {
+
+        return elements.map((element) => {
+
+          const el = element as HTMLElement;
+
+          return {
+            tagName: el.tagName,
+            type: el.getAttribute("type"),
+            name: el.getAttribute("name"),
+            id: el.id,
+            placeholder: el.getAttribute("placeholder"),
+            text: el.innerText?.trim(),
+            ariaLabel: el.getAttribute("aria-label"),
+            testId: el.getAttribute("data-test")
+          };
+
+        });
+
+      });
+
+      return JSON.stringify(elements, null, 2);
+    },
+    {
+      name: "get_page_elements",
+      description:
+        "Identify all input fields, buttons, textareas, dropdowns and links on the current webpage.",
+      schema: z.object({})
+    }
+  ),
+
 ];
 
 export async function closePlaywrightBrowser(): Promise<void> {

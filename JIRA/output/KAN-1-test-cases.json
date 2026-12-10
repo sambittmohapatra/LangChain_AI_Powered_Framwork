@@ -2,7 +2,7 @@
   "testCases": [
     {
       "testCaseId": "TC_001",
-      "scenario": "Successful user registration with valid name and email",
+      "scenario": "Successful user registration with valid name and email address",
       "testType": "Positive",
       "preconditions": [
         "User is on the registration page",
@@ -13,8 +13,8 @@
         "Enter a valid, unregistered email address in the email field",
         "Click the register/signup button"
       ],
-      "testData": "Name: John Doe, Email: john.doe@example.com",
-      "expectedResult": "User account is created successfully and the application navigates to the account information page."
+      "testData": "Name: John Doe, Email: johndoe@example.com",
+      "expectedResult": "Account is created successfully and the application navigates to the account information page."
     },
     {
       "testCaseId": "TC_002",
@@ -29,8 +29,8 @@
         "Enter an email address that is already registered",
         "Click the register/signup button"
       ],
-      "testData": "Name: Jane Doe, Email: existing.user@example.com",
-      "expectedResult": "Registration is prevented and an appropriate error message is displayed indicating the email is already in use."
+      "testData": "Name: Jane Doe, Email: existinguser@example.com",
+      "expectedResult": "Registration is prevented and an appropriate error message is displayed."
     },
     {
       "testCaseId": "TC_003",
@@ -40,56 +40,63 @@
         "User is on the registration page"
       ],
       "steps": [
-        "Leave name and email fields empty",
+        "Leave the name field empty",
+        "Leave the email field empty",
         "Click the register/signup button"
       ],
       "testData": "Name: [Empty], Email: [Empty]",
-      "expectedResult": "Required field validation errors are displayed for both name and email fields, and registration is prevented."
+      "expectedResult": "Registration is prevented and validation errors are displayed for all required fields."
     },
     {
       "testCaseId": "TC_004",
-      "scenario": "Attempt registration with an invalid email format",
-      "testType": "Validation",
-      "preconditions": [
-        "User is on the registration page"
-      ],
-      "steps": [
-        "Enter a valid name in the name field",
-        "Enter an invalid email address format (e.g., missing '@' or domain)",
-        "Click the register/signup button"
-      ],
-      "testData": "Name: John Doe, Email: invalid-email-format",
-      "expectedResult": "Email format validation error is displayed and registration is prevented."
-    },
-    {
-      "testCaseId": "TC_005",
-      "scenario": "Attempt registration with missing name field only",
+      "scenario": "Attempt registration with empty name field and valid email",
       "testType": "Validation",
       "preconditions": [
         "User is on the registration page"
       ],
       "steps": [
         "Leave the name field empty",
-        "Enter a valid email address in the email field",
+        "Enter a valid email address",
         "Click the register/signup button"
       ],
-      "testData": "Name: [Empty], Email: john.doe@example.com",
-      "expectedResult": "Name required field validation error is displayed and registration is prevented."
+      "testData": "Name: [Empty], Email: valid@example.com",
+      "expectedResult": "Registration is prevented and a validation error is displayed for the name field."
     },
     {
-      "testCaseId": "TC_006",
-      "scenario": "Attempt registration with missing email field only",
+      "testCaseId": "TC_005",
+      "scenario": "Attempt registration with valid name and empty email field",
       "testType": "Validation",
       "preconditions": [
         "User is on the registration page"
       ],
       "steps": [
-        "Enter a valid name in the name field",
+        "Enter a valid name",
         "Leave the email field empty",
         "Click the register/signup button"
       ],
       "testData": "Name: John Doe, Email: [Empty]",
-      "expectedResult": "Email required field validation error is displayed and registration is prevented."
+      "expectedResult": "Registration is prevented and a validation error is displayed for the email field."
+    },
+    {
+      "testCaseId": "TC_006",
+      "scenario": "Attempt registration with an invalid email format",
+      "testType": "Validation",
+      "preconditions": [
+        "User is on the registration page"
+      ],
+      "steps": [
+        "Enter a valid name",
+        "Enter an invalid email address format",
+        "Click the register/signup button"
+      ],
+      "testData": "Name: John Doe, Email: invalid-email-format",
+      "expectedResult": "Registration is prevented and a validation error indicating an invalid email address format is displayed."
     }
+  ],
+  "unclearOrMissingRequirements": [
+    "The user story and acceptance criteria do not specify whether a password or confirmation of a password is required for registration, even though the summary mentions 'User Registration / Signup Functionality'.",
+    "There are no requirements specifying the exact character length limits or formatting rules for the name field (boundary requirements cannot be fully derived without these).",
+    "The specific error message text to be displayed when using an already registered email address is not defined.",
+    "The specific error message text to be displayed for required field validations is not defined."
   ]
 }
