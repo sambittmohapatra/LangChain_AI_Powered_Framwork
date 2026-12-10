@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { SignupPage } from "../../pages/KAN-1-SignupPage.page.js";
+import { SignupPage } from "../../pages/KAN-1-Pages.page.js";
 
 test.describe("TC_004 Attempt registration with empty name field and valid email", () => {
   test("should prevent registration and show validation error for empty name", async ({

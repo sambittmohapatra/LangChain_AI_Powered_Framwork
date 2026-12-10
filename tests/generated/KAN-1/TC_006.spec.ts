@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { SignupPage } from "../../pages/KAN-1-SignupPage.page.js";
+import { SignupPage } from "../../pages/KAN-1-Pages.page.js";
 
 test("Attempt registration with an invalid email format", async ({ page }) => {
   const signupPage = new SignupPage(page);

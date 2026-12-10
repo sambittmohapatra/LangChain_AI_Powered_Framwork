@@ -11,7 +11,7 @@ export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
   workers : 2,
-  reporter: "list",
+  reporter:[ ["html"],["json", { outputFile: "test-results/execution.json" }]],
   use: {
     ...devices["Desktop Chrome"],
     baseURL,

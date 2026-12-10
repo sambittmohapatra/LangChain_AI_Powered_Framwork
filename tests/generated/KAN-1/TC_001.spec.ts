@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { SignupPage } from "../../pages/KAN-1-SignupPage.page.js";
+import { SignupPage } from "../../pages/KAN-1-Pages.page.js";
 
 test("Successful user registration with valid name and email address", async ({
   page,

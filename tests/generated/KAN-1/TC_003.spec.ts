@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { SignupPage } from "../../pages/KAN-1-SignupPage.page.js";
+import { SignupPage } from "../../pages/KAN-1-Pages.page.js";
 
 test.describe("Attempt registration with empty required fields", () => {
   test("should display validation errors when required fields are empty", async ({

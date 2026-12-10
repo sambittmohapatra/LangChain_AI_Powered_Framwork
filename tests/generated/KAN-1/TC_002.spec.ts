@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { SignupPage } from "../../pages/KAN-1-SignupPage.page.js";
+import { SignupPage } from "../../pages/KAN-1-Pages.page.js";
 
 test.describe("Attempt registration with an already registered email address", () => {
   test("should prevent registration and show error when email already exists", async ({
