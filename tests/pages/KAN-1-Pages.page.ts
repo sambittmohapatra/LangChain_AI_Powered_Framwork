@@ -1,63 +1,46 @@
-import { expect, type Locator, type Page } from "@playwright/test";
+import { Page, Locator } from '@playwright/test';
 
-export class SignupPage {
-  readonly nameInput: Locator;
-  readonly emailInput: Locator;
+export class AutomationExercisePages {
+  readonly page: Page;
+  readonly signupLoginMenuLink: Locator;
+  readonly signupNameInput: Locator;
+  readonly signupEmailInput: Locator;
   readonly signupButton: Locator;
-  readonly errorMessage: Locator;
+  readonly signupErrorEmailExists: Locator;
+  readonly enterAccountInformationHeader: Locator;
 
-  constructor(private readonly page: Page) {
-    this.nameInput = page.locator('input[data-qa="signup-name"]');
-    this.emailInput = page.locator('input[data-qa="signup-email"]');
-    this.signupButton = page.locator('button[data-qa="signup-button"]');
-    this.errorMessage = page.locator('form[action="/signup"] p');
+  constructor(page: Page) {
+    this.page = page;
+    this.signupLoginMenuLink = page.getByRole('link', { name: 'Signup / Login' });
+    this.signupNameInput = page.getByPlaceholder('Name');
+    this.signupEmailInput = page.locator('form').filter({ hasText: 'Signup' }).getByPlaceholder('Email Address');
+    this.signupButton = page.getByRole('button', { name: 'Signup' });
+    this.signupErrorEmailExists = page.getByText('Email Address already exist!');
+    this.enterAccountInformationHeader = page.getByText('Enter Account Information');
   }
 
-  async navigate(): Promise<void> {
-    await this.page.goto("/login", { waitUntil: "commit" });
-    await this.nameInput.waitFor({ state: "visible" });
+  async navigateToSignupLoginPage(): Promise<void> {
+    await this.page.goto('/login', { waitUntil: 'commit' });
+    await this.signupLoginMenuLink.waitFor({ state: 'visible' });
+    await this.signupLoginMenuLink.click();
+    await this.signupNameInput.waitFor({ state: 'visible' });
   }
 
-  async signup(name: string, email: string): Promise<void> {
-    await this.nameInput.fill(name);
-    await this.emailInput.fill(email);
-    await this.signupButton.click({ force: true });
+  async enterSignupName(name: string): Promise<void> {
+    await this.signupNameInput.fill(name);
   }
 
-  async assertAccountInformationPage(): Promise<void> {
-    await expect(this.page).toHaveURL(/\/signup$/);
+  async enterSignupEmail(email: string): Promise<void> {
+    await this.signupEmailInput.fill(email);
   }
 
-  async assertErrorMessageDisplayed(message: string): Promise<void> {
-    await expect(this.errorMessage).toBeVisible();
-    await expect(this.errorMessage).toHaveText(message);
+  async clickSignupButton(): Promise<void> {
+    await this.signupButton.click();
   }
 
-  async assertRequiredFieldsInvalid(): Promise<void> {
-    const nameIsInvalid = await this.nameInput.evaluate(
-      (element: HTMLInputElement) => !element.checkValidity()
-    );
-    const emailIsInvalid = await this.emailInput.evaluate(
-      (element: HTMLInputElement) => !element.checkValidity()
-    );
-
-    expect(nameIsInvalid).toBeTruthy();
-    expect(emailIsInvalid).toBeTruthy();
-  }
-
-  async assertNameValidationError(): Promise<void> {
-    const message = await this.nameInput.evaluate(
-      (element: HTMLInputElement) => element.validationMessage
-    );
-
-    expect(message).toBeTruthy();
-  }
-
-  async assertEmailValidationError(): Promise<void> {
-    const message = await this.emailInput.evaluate(
-      (element: HTMLInputElement) => element.validationMessage
-    );
-
-    expect(message).toBeTruthy();
+  async registerUser(name: string, email: string): Promise<void> {
+    await this.enterSignupName(name);
+    await this.enterSignupEmail(email);
+    await this.clickSignupButton();
   }
 }

@@ -2,7 +2,7 @@
   "issueKey": "KAN-1",
   "summary": "User Registration / Signup Functionality",
   "issueType": "Story",
-  "status": "To Do",
+  "status": "Ready For QA",
   "userStory": "As a new user, I want to register on the application using my name and email address so that I can create an account.",
   "acceptanceCriteria": [
     "User can enter their name and email address.",

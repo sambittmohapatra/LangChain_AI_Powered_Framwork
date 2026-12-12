@@ -1,13 +1,14 @@
-import { test } from "@playwright/test";
-import { SignupPage } from "../../pages/KAN-1-Pages.page.js";
+import { test, expect } from '@playwright/test';
+import { AutomationExercisePages } from '../../pages/KAN-1-Pages.page.js';
 
-test("Successful user registration with valid name and email address", async ({
-  page,
-}) => {
-  const signupPage = new SignupPage(page);
-  const uniqueEmail = `johndoe_${Date.now()}@example.com`;
+test.describe('TC_001 Successful user registration', () => {
+  test('Successful user registration with valid name and email', async ({ page }) => {
+    const automationExercisePages = new AutomationExercisePages(page);
+    const uniqueEmail = `johndoe_${Date.now()}@example.com`;
 
-  await signupPage.navigate();
-  await signupPage.signup("John Doe", uniqueEmail);
-  await signupPage.assertAccountInformationPage();
+    await automationExercisePages.navigateToSignupLoginPage();
+    await automationExercisePages.registerUser('John Doe', uniqueEmail);
+
+    await expect(automationExercisePages.enterAccountInformationHeader).toBeVisible();
+  });
 });
